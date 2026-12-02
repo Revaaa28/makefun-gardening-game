@@ -1,0 +1,42 @@
+/* base.css — page frame: the 1280x800 stage, the canvas, shared type. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #22331a;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f3ecd9;
+  overflow: hidden;
+}
+
+#app {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+  background: #69a83e;
+  overflow: hidden;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid rgba(255, 247, 221, 0.35);
+  background: rgba(38, 52, 28, 0.92);
+  color: #f3ecd9;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+button:hover:not(:disabled) { background: rgba(62, 84, 44, 0.95); }
+button:disabled { opacity: 0.45; cursor: default; }
+
+.hidden { display: none !important; }

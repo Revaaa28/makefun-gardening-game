@@ -1,0 +1,145 @@
+/* hud.css — the in-game HUD: top bar, side columns, toast, toolbar. */
+#topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  background: rgba(24, 34, 18, 0.88);
+  border-bottom: 2px solid rgba(255, 233, 163, 0.35);
+  z-index: 5;
+}
+
+.tb-left { min-width: 250px; }
+#seasonName { font-size: 19px; font-weight: 800; letter-spacing: 1.5px; color: #ffe9a3; }
+#dayLine, #weatherLine { font-size: 12.5px; opacity: 0.92; }
+
+.tb-center { text-align: center; }
+#calLabel { font-size: 12.5px; margin-bottom: 4px; opacity: 0.95; }
+#calendar { display: flex; gap: 4px; justify-content: center; }
+.cal-cell {
+  width: 26px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 247, 221, 0.4);
+  border-radius: 5px;
+  font-size: 12.5px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.cal-cell.today { background: #f2c531; color: #2a2110; font-weight: 800; border-color: #f2c531; }
+.cal-cell.past { opacity: 0.45; }
+
+.tb-right { min-width: 250px; text-align: right; }
+#coins { font-size: 17px; font-weight: 700; }
+#score { font-size: 14.5px; font-weight: 800; color: #ffe9a3; letter-spacing: 0.6px; }
+#soundBtn { margin-top: 2px; font-size: 11.5px; padding: 3px 8px; }
+
+#leftCol {
+  position: absolute;
+  left: 10px; top: 76px;
+  width: 288px;
+  display: flex; flex-direction: column; gap: 10px;
+  z-index: 4;
+}
+
+#rightCol {
+  position: absolute;
+  right: 10px; top: 76px;
+  width: 252px;
+  display: flex; flex-direction: column; gap: 10px;
+  z-index: 4;
+}
+
+.panel {
+  background: rgba(24, 34, 18, 0.88);
+  border: 1px solid rgba(255, 247, 221, 0.28);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+
+.panel h3 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  letter-spacing: 1.4px;
+  color: #ffe9a3;
+}
+
+.hud-row { font-size: 14px; line-height: 1.45; }
+.hud-row.dim { opacity: 0.72; font-size: 12.5px; }
+
+.gauge {
+  height: 14px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+#waterFill {
+  height: 100%;
+  width: 100%;
+  background: #5aa9e6;
+  transition: width 0.15s linear;
+}
+#waterFill.low { background: #e2483d; }
+
+.tool-name { font-size: 17px; font-weight: 700; margin-bottom: 3px; }
+
+/* The tool panel drops below the glasshouse (its label sits at y 336 and the
+   stall at y 560), so the whole greenhouse stays visible; only the compact
+   watering-can panel overlaps the glasshouse's top edge. */
+#rightCol .tool-panel { margin-top: 238px; }
+
+#toast {
+  position: absolute;
+  top: 76px; left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  max-width: 560px;
+  background: rgba(24, 34, 18, 0.94);
+  border: 2px solid #f2c531;
+  color: #ffe9a3;
+  border-radius: 999px;
+  padding: 7px 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 8;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+#hintLine {
+  position: absolute;
+  left: 0; right: 0; bottom: 52px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #fff7dd;
+  text-shadow: 0 1px 3px rgba(20, 30, 10, 0.8);
+  z-index: 3;
+  pointer-events: none;
+}
+
+#toolbar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: rgba(24, 34, 18, 0.9);
+  border-top: 2px solid rgba(255, 233, 163, 0.35);
+  z-index: 5;
+}
+
+.tool-btn { font-size: 13.5px; padding: 6px 12px; }
+.tool-btn.active { background: #f2c531; color: #2a2110; font-weight: 800; border-color: #f2c531; }
+
+#seedChips { display: flex; gap: 6px; margin-left: 8px; }
+.seed-chip { font-size: 13px; padding: 6px 10px; }
+.seed-chip.selected { background: #58b368; color: #10240f; font-weight: 800; border-color: #58b368; }
+
+#buyBtn { margin-left: auto; font-weight: 700; }
+#sellBtn { font-weight: 800; color: #ffe9a3; }

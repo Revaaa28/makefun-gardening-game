@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwick Garden — a season-long gardening game</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/panels.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <header id="topbar">
+    <div class="tb-left">
+      <div id="seasonName">SPRING</div>
+      <div id="dayLine">Day 1 / 7 · Year day 1 / 28</div>
+      <div id="weatherLine">☀ Clear</div>
+    </div>
+    <div class="tb-center">
+      <div id="calLabel">Season 1 of 4 · next: Summer</div>
+      <div id="calendar"></div>
+    </div>
+    <div class="tb-right">
+      <div id="coins">🪙 40</div>
+      <div id="score">SCORE 0</div>
+      <button id="soundBtn" type="button">SOUND: ON (M)</button>
+    </div>
+  </header>
+
+  <aside id="leftCol">
+    <section class="panel">
+      <h3>SEED POUCH</h3>
+      <div id="seedPouch"></div>
+    </section>
+    <section class="panel">
+      <h3>HARVEST BASKET</h3>
+      <div id="basketList"></div>
+    </section>
+    <section class="panel">
+      <h3>COMPOST</h3>
+      <div id="compostLine" class="hud-row">0 ready</div>
+    </section>
+  </aside>
+
+  <aside id="rightCol">
+    <section class="panel">
+      <h3>WATERING CAN</h3>
+      <div class="gauge"><div id="waterFill"></div></div>
+      <div class="hud-row"><span id="waterText">100 / 100</span> · Refill at the well (E)</div>
+    </section>
+    <section class="panel tool-panel">
+      <h3>TOOL</h3>
+      <div id="toolName" class="tool-name">Water</div>
+      <div class="hud-row dim">1 Plant · 2 Water</div>
+      <div class="hud-row dim">3 Harvest · 4 Compost</div>
+    </section>
+  </aside>
+
+  <div id="toast"></div>
+  <div id="hintLine">WASD / arrows move · click a plot to use the tool · E well / stall · P pause · M mute</div>
+
+  <footer id="toolbar">
+    <button class="tool-btn" data-tool="plant" type="button">1 Plant</button>
+    <button class="tool-btn" data-tool="water" type="button">2 Water</button>
+    <button class="tool-btn" data-tool="harvest" type="button">3 Harvest</button>
+    <button class="tool-btn" data-tool="compost" type="button">4 Compost</button>
+    <div id="seedChips"></div>
+    <button id="buyBtn" type="button">BUY 1 · 4c</button>
+    <button id="sellBtn" type="button">SELL HARVEST · 0c (Q)</button>
+  </footer>
+
+  <section id="titlePanel" class="overlay">
+    <div class="card">
+      <h1>EMBERWICK GARDEN</h1>
+      <p class="pitch">One gardener, one year, four seasons. Plant each crop in
+        its season, keep the soil moist, clear the weeds and pests, and sell
+        the harvest at the market stall — then do it all again, better, next year.</p>
+      <p class="counts">8 crops · 4 seasons · 6 beds + greenhouse · market · pests · compost</p>
+      <div class="btn-row">
+        <button id="startBtn" class="big-btn" type="button">START PLANTING</button>
+        <button id="howBtn" class="big-btn alt" type="button">HOW TO PLAY</button>
+      </div>
+      <h3>BEST YEARS</h3>
+      <div id="titleYears"></div>
+      <p class="note">Behind this panel the gardener is already at work — watch the garden tend itself.</p>
+    </div>
+  </section>
+
+  <section id="howPanel" class="overlay hidden">
+    <div class="card">
+      <h2>HOW TO PLAY</h2>
+      <ul class="rules">
+        <li>The year is 28 days: 4 seasons of 7 days, 20 seconds a day.</li>
+        <li>Move with WASD or the arrow keys. Click a plot to use the selected tool on it, or press Space for the nearest plot.</li>
+        <li>Tools: 1 Plant · 2 Water · 3 Harvest · 4 Compost. Tab cycles the seed.</li>
+        <li>Each crop grows only in its own season — except in the greenhouse, which takes any crop in any season but grows out-of-season crops at a quarter pace.</li>
+        <li>Watering costs 12 from the can and adds 60 moisture. Crops grow at full pace at 30+ moisture, half pace at 10–29, and not at all when the soil is dry. Refill the can at the well (E or click).</li>
+        <li>Weeds block empty plots; pests stall a growing crop. Click either to clear it — clearing earns 1 compost. Compost on a growing crop makes it grow half as fast again.</li>
+        <li>Harvest ripe crops into the basket, then sell the whole basket at the market stall (Q, or E nearby, or the SELL button). Buy more seeds with the BUY button.</li>
+        <li>Weather matters: rain soaks every bed, frost bites tender crops, snow slows growth, heat dries the soil, wind doubles the weeds.</li>
+        <li>Score = coins earned + 10 per harvest + 50 per crop kind harvested. After Winter Day 7 the year ends and the ledger is written.</li>
+      </ul>
+      <div class="btn-row">
+        <button id="howBackBtn" class="big-btn" type="button">BACK</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="overPanel" class="overlay hidden">
+    <div class="card">
+      <h2>YEAR COMPLETE</h2>
+      <div id="ledgerGrid"></div>
+      <h3>BEST YEARS</h3>
+      <div id="overYears"></div>
+      <div class="btn-row">
+        <button id="againBtn" class="big-btn" type="button">NEXT YEAR</button>
+        <button id="titleBtn" class="big-btn alt" type="button">TITLE SCREEN</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pausePanel" class="overlay hidden">
+    <div class="card small">
+      <h2>PAUSED</h2>
+      <div class="btn-row">
+        <button id="resumeBtn" class="big-btn" type="button">RESUME</button>
+        <button id="quitBtn" class="big-btn alt" type="button">QUIT TO TITLE</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="js/save.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/feel.js"></script>
+<script src="js/crops.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/economy.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/render.js"></script>
+<script src="js/input.js"></script>
+<script src="js/staging.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
