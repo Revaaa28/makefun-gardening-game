@@ -90,9 +90,38 @@
    watering-can panel overlaps the glasshouse's top edge. */
 #rightCol .tool-panel { margin-top: 238px; }
 
+/* The season-goal strip under the top bar: the goal with its progress bar,
+   and beneath it the year's carried-over totals in large, high-contrast type. */
+#goalStrip {
+  position: absolute;
+  top: 70px; left: 50%;
+  transform: translateX(-50%);
+  width: 560px;
+  background: rgba(24, 34, 18, 0.9);
+  border: 1px solid rgba(255, 233, 163, 0.45);
+  border-radius: 10px;
+  padding: 6px 14px 7px;
+  text-align: center;
+  z-index: 6;
+}
+.goal-row { display: flex; align-items: center; gap: 10px; }
+#goalLabel {
+  font-size: 12.5px; font-weight: 800; letter-spacing: 1.2px;
+  color: #ffe9a3; white-space: nowrap;
+}
+.goal-bar {
+  flex: 1; height: 11px; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14); overflow: hidden;
+}
+#goalFill { height: 100%; width: 0%; background: #f2c531; transition: width 0.15s linear; }
+#goalNums { font-size: 13px; font-weight: 800; color: #fff7dd; white-space: nowrap; }
+#totalsLine { margin-top: 4px; font-size: 15.5px; font-weight: 700; letter-spacing: 0.8px; }
+#totScore { color: #ffe9a3; font-size: 18px; font-weight: 800; }
+.tot-sep { opacity: 0.5; margin: 0 7px; }
+
 #toast {
   position: absolute;
-  top: 76px; left: 50%;
+  top: 128px; left: 50%;
   transform: translateX(-50%) translateY(-6px);
   max-width: 560px;
   background: rgba(24, 34, 18, 0.94);

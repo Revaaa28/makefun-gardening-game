@@ -58,6 +58,15 @@
     </section>
   </aside>
 
+  <div id="goalStrip">
+    <div class="goal-row">
+      <span id="goalLabel">SEASON GOAL</span>
+      <div class="goal-bar"><div id="goalFill"></div></div>
+      <span id="goalNums">0 / 400c</span>
+    </div>
+    <div id="totalsLine"><span id="totEarned">EARNED 0c</span><span class="tot-sep">·</span><span id="totHarvests">HARVESTS 0</span><span class="tot-sep">·</span><span id="totScore">SCORE 0</span></div>
+  </div>
+
   <div id="toast"></div>
   <div id="hintLine">WASD / arrows move · click a plot to use the tool · E well / stall · P pause · M mute</div>
 
@@ -67,6 +76,7 @@
     <button class="tool-btn" data-tool="harvest" type="button">3 Harvest</button>
     <button class="tool-btn" data-tool="compost" type="button">4 Compost</button>
     <div id="seedChips"></div>
+    <button id="almanacBtn" type="button">📖 ALMANAC</button>
     <button id="buyBtn" type="button">BUY 1 · 4c</button>
     <button id="sellBtn" type="button">SELL HARVEST · 0c (Q)</button>
   </footer>
@@ -85,6 +95,37 @@
       <h3>BEST YEARS</h3>
       <div id="titleYears"></div>
       <p class="note">Behind this panel the gardener is already at work — watch the garden tend itself.</p>
+    </div>
+  </section>
+
+  <section id="stageTitlePanel" class="overlay stage-title hidden">
+    <div class="card wide">
+      <h1>EMBERWICK GARDEN</h1>
+      <p class="subtitle">— a quiet gardening game —</p>
+      <p id="stageTotals" class="stage-totals"></p>
+      <div class="stage-goal">
+        <span id="stageGoalLabel">SEASON GOAL</span>
+        <div class="goal-bar"><div id="stageGoalFill"></div></div>
+        <span id="stageGoalNums">0 / 400c</span>
+      </div>
+      <h3>THE EIGHT CROPS — GARDENER'S ALMANAC</h3>
+      <div id="stageAlmanac" class="almanac-grid"></div>
+      <p class="almanac-note">Each crop grows only in its own season — the greenhouse grows any crop at a quarter pace out of season.</p>
+      <p class="rules-line">Plant in season · water the beds · harvest when ripe · sell at the stall — beat the season goal.</p>
+      <div class="btn-row">
+        <button id="stageStartBtn" class="big-btn" type="button">START GARDENING</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="almanacPanel" class="overlay hidden">
+    <div class="card wide">
+      <h2>GARDENER'S ALMANAC</h2>
+      <div id="almanacTable" class="almanac-grid"></div>
+      <p class="almanac-note">Each crop grows only in its own season — the greenhouse grows any crop at a quarter pace out of season.</p>
+      <div class="btn-row">
+        <button id="almanacCloseBtn" class="big-btn" type="button">BACK TO THE GARDEN</button>
+      </div>
     </div>
   </section>
 

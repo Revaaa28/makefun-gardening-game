@@ -1,4 +1,4 @@
-// staging.js — the four staged scenes (?scene=cover|planting|harvest|winter).
+// staging.js — the staged scenes (?scene=title|cover|planting|harvest|winter).
 // One job: build a truthful mid-year moment through the game's own state —
 // every figure below is live state the HUD computes from, never an overlay.
 // Scenes freeze the sim so the frame is stable for its screenshot.
@@ -43,6 +43,7 @@
     S.basket = { tomato: 12, corn: 9 };
     S.coins = 148;
     S.coinsEarned = 312;
+    S.seasonEarned = 186;
     S.harvests = 41;
     S.compost = 3;
     S.kindsHarvested = new Set(['lettuce', 'pea', 'tomato', 'corn']);
@@ -92,6 +93,7 @@
     S.basket = { pumpkin: 8, carrot: 15 };
     S.coins = 312;
     S.coinsEarned = 640;
+    S.seasonEarned = 300;
     S.harvests = 63;
     S.compost = 5;
     S.kindsHarvested = new Set(['lettuce', 'pea', 'tomato', 'corn', 'pumpkin', 'carrot']);
@@ -135,7 +137,14 @@
     }
   }
 
-  const SCENES = { cover: sceneCover, planting: scenePlanting, harvest: sceneHarvest, winter: sceneWinter };
+  // The title frame: the cover's live mid-season garden under the title card
+  // (main.js shows the card when scene=title). Same state, same figures — the
+  // card prints what this state has actually earned, never a fresh year.
+  function sceneTitle() {
+    sceneCover();
+  }
+
+  const SCENES = { title: sceneTitle, cover: sceneCover, planting: scenePlanting, harvest: sceneHarvest, winter: sceneWinter };
 
   function applyScene(name) {
     const fn = SCENES[name];

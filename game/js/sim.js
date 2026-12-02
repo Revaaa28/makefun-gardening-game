@@ -82,7 +82,7 @@
     paused: false,
     frozen: false,
     day: 1, dayT: 0, season: 'Spring', weather: 'Clear',
-    coins: 40, coinsEarned: 0, water: CAN_MAX, compost: 0,
+    coins: 40, coinsEarned: 0, seasonEarned: 0, water: CAN_MAX, compost: 0,
     seeds: { lettuce: 6, pea: 4 },
     basket: {},
     harvests: 0, harvestsToday: 0, bestDay: 0,
@@ -108,7 +108,7 @@
   function resetYear() {
     state.day = 1; state.dayT = 0;
     state.season = 'Spring'; state.weather = 'Clear';
-    state.coins = 40; state.coinsEarned = 0;
+    state.coins = 40; state.coinsEarned = 0; state.seasonEarned = 0;
     state.water = CAN_MAX; state.compost = 0;
     state.seeds = { lettuce: 6, pea: 4 };
     state.basket = {};
@@ -201,6 +201,7 @@
     state.weather = rollWeather(state.season, state.rng);
     applyWeather();
     if (state.season !== seasonBefore) {
+      state.seasonEarned = 0;
       toast(`${state.season} begins — new seeds in the pouch!`);
       EG.audio.play('season');
       // Keep the selected seed plantable: follow the season if it went stale.
@@ -351,6 +352,7 @@
     if (value <= 0) { toast('The basket is empty — harvest something first.'); EG.audio.play('error'); return false; }
     state.coins += value;
     state.coinsEarned += value;
+    state.seasonEarned += value;
     state.basket = {};
     EG.feel.floatText(STALL_RECT.x + STALL_RECT.w / 2, STALL_RECT.y - 8, `+${value}c`, '#ffe9a3');
     toast(`Sold the harvest for ${value}c.`);

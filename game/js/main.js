@@ -83,6 +83,16 @@
     }
     $('compostLine').textContent = `${S.compost} ready`;
 
+    // The season-goal strip and the carried-over totals: plain text reads of
+    // the same state, refreshed every call like the coins and score above.
+    const goal = EG.economy.seasonGoal(S);
+    $('goalLabel').textContent = `SEASON GOAL — EARN ${goal.target}c THIS ${goal.season.toUpperCase()}`;
+    $('goalFill').style.width = `${goal.pct}%`;
+    $('goalNums').textContent = `${goal.earned} / ${goal.target}c`;
+    $('totEarned').textContent = `EARNED ${S.coinsEarned}c`;
+    $('totHarvests').textContent = `HARVESTS ${S.harvests}`;
+    $('totScore').textContent = `SCORE ${sim.score()}`;
+
     $('waterFill').style.width = `${S.water}%`;
     $('waterFill').classList.toggle('low', S.water < 24);
     $('waterText').textContent = `${Math.round(S.water)} / 100`;
@@ -145,9 +155,53 @@
   }
 
   function showOnly(panelId) {
-    for (const id of ['titlePanel', 'howPanel', 'overPanel', 'pausePanel']) {
+    for (const id of ['titlePanel', 'stageTitlePanel', 'howPanel', 'overPanel', 'pausePanel']) {
       $(id).classList.toggle('hidden', id !== panelId);
     }
+  }
+
+  // The almanac: one row per crop, every figure read from the crop table in
+  // crops.js — the title card and the in-game panel both render from here, so
+  // the numbers can never drift apart. A crop in the current season is lit.
+  function buildAlmanac(el) {
+    el.innerHTML = '';
+    for (const kind of Object.keys(CROPS)) {
+      const crop = CROPS[kind];
+      const row = document.createElement('div');
+      row.className = 'almanac-row' + (crop.season === S.season ? ' in-season' : '');
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.style.background = crop.color;
+      const name = document.createElement('span');
+      name.className = 'cname';
+      name.textContent = crop.name;
+      const data = document.createElement('span');
+      data.className = 'cdata';
+      data.textContent = `${crop.days} days · sells ${crop.sell}c · ${crop.season}`;
+      row.appendChild(dot);
+      row.appendChild(name);
+      row.appendChild(data);
+      if (crop.season === S.season) {
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = 'IN SEASON';
+        row.appendChild(tag);
+      }
+      el.appendChild(row);
+    }
+  }
+
+  // The staged title frame (scene=title): the card prints the live cover
+  // state's own totals and season-goal progress — nothing on it is a fresh
+  // year's zero.
+  function buildStageTitle() {
+    $('stageTotals').textContent =
+      `${S.season} Day ${dayInSeason(S.day)} of 7 · ${S.coinsEarned}c earned this year · ${S.harvests} harvests · SCORE ${sim.score()}`;
+    const goal = EG.economy.seasonGoal(S);
+    $('stageGoalLabel').textContent = `SEASON GOAL — EARN ${goal.target}c THIS ${goal.season.toUpperCase()}`;
+    $('stageGoalFill').style.width = `${goal.pct}%`;
+    $('stageGoalNums').textContent = `${goal.earned} / ${goal.target}c`;
+    buildAlmanac($('stageAlmanac'));
   }
 
   function startGame() {
@@ -222,6 +276,16 @@
   $('sellBtn').addEventListener('click', () => { sim.sell(); refreshHud(); });
   $('soundBtn').addEventListener('click', () => toggleMute());
   $('startBtn').addEventListener('click', () => { EG.audio.unlock(); startGame(); });
+  $('stageStartBtn').addEventListener('click', () => { EG.audio.unlock(); startGame(); });
+  $('almanacBtn').addEventListener('click', () => {
+    buildAlmanac($('almanacTable'));
+    $('almanacPanel').classList.remove('hidden');
+    EG.audio.play('click');
+  });
+  $('almanacCloseBtn').addEventListener('click', () => {
+    $('almanacPanel').classList.add('hidden');
+    EG.audio.play('click');
+  });
   $('howBtn').addEventListener('click', () => showOnly('howPanel'));
   $('howBackBtn').addEventListener('click', () => showOnly('titlePanel'));
   $('againBtn').addEventListener('click', () => startGame());
@@ -235,7 +299,12 @@
   const params = new URLSearchParams(window.location.search);
   const scene = params.get('scene');
   if (scene && EG.staging.applyScene(scene)) {
-    showOnly(null);
+    if (scene === 'title') {
+      buildStageTitle();
+      showOnly('stageTitlePanel');
+    } else {
+      showOnly(null);
+    }
   } else {
     sim.setupDemoGarden();
     yearsTable($('titleYears'), -1);
@@ -267,7 +336,15 @@
     state: S,
     startGame,
     toTitle,
-    applyScene: (name) => { const ok = EG.staging.applyScene(name); if (ok) { showOnly(null); refreshHud(); } return ok; },
+    applyScene: (name) => {
+      const ok = EG.staging.applyScene(name);
+      if (ok) {
+        if (name === 'title') { buildStageTitle(); showOnly('stageTitlePanel'); }
+        else showOnly(null);
+        refreshHud();
+      }
+      return ok;
+    },
     usePlot: (id) => { const ok = sim.usePlot(id); refreshHud(); return ok; },
     sell: () => { const ok = sim.sell(); refreshHud(); return ok; },
     setTool: (tool) => { sim.setTool(tool); refreshHud(); },

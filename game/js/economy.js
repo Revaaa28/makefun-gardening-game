@@ -27,5 +27,20 @@
     return state.coinsEarned + 10 * state.harvests + 50 * state.kindsHarvested.size;
   }
 
-  EG.economy = { basketValue, countKinds, scoreOf };
+  // The season goal: earn this many coins before the season turns. Progress
+  // is the coins actually earned inside the current season (sim.js tracks it
+  // in state.seasonEarned and resets it when the season flips).
+  const SEASON_GOAL_TARGET = 400;
+
+  function seasonGoal(state) {
+    const earned = state.seasonEarned || 0;
+    return {
+      season: state.season,
+      target: SEASON_GOAL_TARGET,
+      earned,
+      pct: Math.min(100, (earned / SEASON_GOAL_TARGET) * 100),
+    };
+  }
+
+  EG.economy = { basketValue, countKinds, scoreOf, SEASON_GOAL_TARGET, seasonGoal };
 })();

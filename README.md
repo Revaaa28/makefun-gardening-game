@@ -11,7 +11,10 @@ bounty.
 One gardener, one year, four seasons. The year is 28 days — plant each of the
 8 crops in its own season, keep the soil moist with a watering can that really
 empties, clear the weeds and pests for compost, harvest into the basket and
-sell it all at the market stall. The greenhouse takes any crop in any season
+sell it all at the market stall. Each season sets a goal — earn 400 coins
+before it turns — tracked live under the top bar next to the year's totals,
+and the gardener's almanac (the ALMANAC button) lists every crop's days,
+price and season. The greenhouse takes any crop in any season
 but grows it at a quarter pace out of season, and the weather is rolled fresh
 every day: rain soaks the beds, frost bites tender crops, snow slows growth,
 heat dries the soil and wind doubles the weeds.
